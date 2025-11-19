@@ -1,0 +1,15 @@
+version: "3.8"
+services:
+  postgres:
+    image: postgres:15
+    container_name: sdet_postgres
+    environment:
+      POSTGRES_USER: sdet
+      POSTGRES_PASSWORD: sdet
+      POSTGRES_DB: dealsdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:
